@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>My Profile</title>
+    <link
+      rel="stylesheet"
+      href="myProfile.css"
+    />
+  </head>
+  <body>
+    <main
+      class="card"
+      aria-live="polite"
+    >
+      <h1 class="title">Create your profile</h1>
+
+      <form
+        id="profileForm"
+      >
+        <section class="avatar-wrap">
+          <img
+            id="profileImage"
+            alt="Profile picture"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><rect width='100%25' height='100%25' fill='%23e6e9ee'/><g fill='%239ca3af'><circle cx='120' cy='80' r='44'/><path d='M40 200c10-34 46-58 80-58s70 24 80 58H40z'/></g></svg>"
+          />
+          <div class="actions">
+            <label
+              class="btn"
+              for="avatarInput"
+              tabindex="0"
+            >Upload photo</label>
+            <button
+              class="btn secondary"
+              id="removeBtn"
+              type="button"
+            >
+              Remove
+            </button>
+          </div>
+          <input
+            class="file-input"
+            id="avatarInput"
+            type="file"
+            accept="image/*"
+            aria-label="Upload profile image"
+          />
+          <p class="hint">
+            Supported: JPG, PNG, GIF. Image is stored locally in your browser.
+          </p>
+        </section>
+
+        <fieldset>
+          <legend class="sr-only">Profile information</legend>
+
+          <label
+            for="firstName"
+          >
+            First name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="firstName"
+            name="firstName"
+            type="text"
+            autocomplete="given-name"
+            placeholder="Enter your first name"
+            required
+          />
+
+          <label
+            for="lastName"
+          >
+            Last name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="lastName"
+            name="lastName"
+            type="text"
+            autocomplete="family-name"
+            placeholder="Enter your last name"
+            required
+          />
+
+          <label
+            for="dob"
+          >
+            Date of birth <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="dob"
+            name="dob"
+            type="date"
+            required
+          />
+
+          <label
+            for="phone"
+          >
+            Phone number <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="(555) 555-5555"
+            required
+          />
+
+          <label
+            for="email"
+          >
+            Email address <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+
+          <label
+            for="almaMater"
+          >
+            Alma mater <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="almaMater"
+            name="almaMater"
+            type="text"
+            placeholder="University / College"
+            required
+          />
+
+          <!-- Marital status radio group (only one) -->
+          <fieldset
+            class="radios"
+            aria-labelledby="maritalLegend"
+          >
+            <legend id="maritalLegend">Marital status</legend>
+            <label>
+              <input
+                type="radio"
+                name="maritalStatus"
+                value="Single"
+                required
+              />
+              Single
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="maritalStatus"
+                value="Married"
+              />
+              Married
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="maritalStatus"
+                value="Other"
+              />
+              Other
+            </label>
+          </fieldset>
+
+          <!-- Favorite topic dropdown -->
+          <label for="interest">Favorite topic</label>
+          <select
+            id="interest"
+            name="interest"
+          >
+            <option
+              value=""
+              disabled
+              selected
+            >
+              Select a topic
+            </option>
+            <option value="Arts">Arts</option>
+            <option value="Politics">Politics</option>
+            <option value="Sports">Sports</option>
+          </select>
+
+          <!-- Password for account login -->
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+          />
+
+          <label class="terms">
+            <input
+              id="agree"
+              name="agree"
+              type="checkbox"
+              required
+            />
+            I agree to the terms and conditions <span aria-hidden="true">*</span>
+          </label>
+        </fieldset>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn"
+          >
+            Create account
+          </button>
+          <button
+            type="button"
+            id="clearBtn"
+            class="btn secondary"
+          >
+            Clear
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script
+      src="myProfile.js"
+      defer
+    ></script>
+  </body>
+</html>
